@@ -78,14 +78,15 @@ export const radius = {
 /**
  * 글꼴: React Native는 fontFamily에 대체 글꼴 목록을 받지 않으므로 언어별로 하나를 고릅니다.
  * 한국어는 Noto Sans KR, 영어·베트남어·러시아어는 Inter(베트남어 성조, 키릴 문자 포함).
- * 불러오기: @expo-google-fonts/inter, @expo-google-fonts/noto-sans-kr 의 useFonts.
+ * 불러오기: @expo-google-fonts/inter, @expo-google-fonts/noto-sans-kr 의 useFonts (src/theme/fonts.ts).
+ * 500은 필터 알약·탭 이름에 씁니다(디자인 시스템 bundle.css의 .td-pill, .td-tab).
  */
 export type Lang = 'ko' | 'en' | 'vi' | 'ru';
-type Weight = 400 | 600 | 700 | 800;
+export type Weight = 400 | 500 | 600 | 700 | 800;
 
 export const fontFamilies = {
-  inter: { 400: 'Inter_400Regular', 600: 'Inter_600SemiBold', 700: 'Inter_700Bold', 800: 'Inter_800ExtraBold' },
-  notoKR: { 400: 'NotoSansKR_400Regular', 600: 'NotoSansKR_600SemiBold', 700: 'NotoSansKR_700Bold', 800: 'NotoSansKR_800ExtraBold' },
+  inter: { 400: 'Inter_400Regular', 500: 'Inter_500Medium', 600: 'Inter_600SemiBold', 700: 'Inter_700Bold', 800: 'Inter_800ExtraBold' },
+  notoKR: { 400: 'NotoSansKR_400Regular', 500: 'NotoSansKR_500Medium', 600: 'NotoSansKR_600SemiBold', 700: 'NotoSansKR_700Bold', 800: 'NotoSansKR_800ExtraBold' },
 } as const;
 
 export function fontFor(lang: Lang, weight: Weight): string {
