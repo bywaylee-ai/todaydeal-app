@@ -2,6 +2,16 @@
 // {name} 자리는 t('key', { name: '값' })으로 채웁니다.
 
 const ko = {
+  'tab.home': '홈',
+  'tab.likes': '찜',
+  'tab.chat': '채팅',
+  'tab.my': '마이',
+  'home.nearbyCount': '{region} 근처 새 글 {count}개',
+  'home.alertMe': '알림 받기',
+  'filter.category': '카테고리',
+  'filter.price': '가격',
+  'filter.safe': '안전거래',
+  'common.comingSoon': '준비 중이에요.',
   'badge.safe': '안전거래',
   'badge.priceDrop': '가격 인하',
   'badge.hot': '핫딜',
@@ -30,6 +40,16 @@ export type MessageKey = keyof typeof ko;
 export type Messages = Record<MessageKey, string>;
 
 const en: Messages = {
+  'tab.home': 'Home',
+  'tab.likes': 'Saved',
+  'tab.chat': 'Chat',
+  'tab.my': 'My',
+  'home.nearbyCount': '{count} new near {region}',
+  'home.alertMe': 'Get alerts',
+  'filter.category': 'Category',
+  'filter.price': 'Price',
+  'filter.safe': 'Safe deal',
+  'common.comingSoon': 'Coming soon.',
   'badge.safe': 'Safe deal',
   'badge.priceDrop': 'Price drop',
   'badge.hot': 'Hot deal',
@@ -55,6 +75,16 @@ const en: Messages = {
 };
 
 const vi: Messages = {
+  'tab.home': 'Trang chủ',
+  'tab.likes': 'Đã lưu',
+  'tab.chat': 'Trò chuyện',
+  'tab.my': 'Tôi',
+  'home.nearbyCount': '{count} tin mới gần {region}',
+  'home.alertMe': 'Nhận thông báo',
+  'filter.category': 'Danh mục',
+  'filter.price': 'Giá',
+  'filter.safe': 'Giao dịch an toàn',
+  'common.comingSoon': 'Sắp ra mắt.',
   'badge.safe': 'Giao dịch an toàn',
   'badge.priceDrop': 'Giảm giá',
   'badge.hot': 'Giá hời',
@@ -80,6 +110,16 @@ const vi: Messages = {
 };
 
 const ru: Messages = {
+  'tab.home': 'Главная',
+  'tab.likes': 'Избранное',
+  'tab.chat': 'Чаты',
+  'tab.my': 'Профиль',
+  'home.nearbyCount': 'Новых рядом ({region}): {count}',
+  'home.alertMe': 'Уведомлять',
+  'filter.category': 'Категория',
+  'filter.price': 'Цена',
+  'filter.safe': 'Безопасная сделка',
+  'common.comingSoon': 'Скоро появится.',
   'badge.safe': 'Безопасная сделка',
   'badge.priceDrop': 'Цена снижена',
   'badge.hot': 'Горячее',
