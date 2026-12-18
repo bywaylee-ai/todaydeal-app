@@ -1,61 +1,65 @@
-# CLAUDE.md — TodayDeal app
+# CLAUDE.md — TodayDeal 앱
 
-Context for Claude Code sessions working in this repository. This repo is **public**: never commit secrets (API keys, tokens, `.env` files, keystores, signing certificates, service account files).
+이 저장소에서 일하는 Claude Code 세션을 위한 프로젝트 안내입니다.
 
-## Product
+**언어:** 저장소 주인은 한국 사람입니다. 답변, 계획 설명, 문서는 한국어로 써 주세요. 코드 식별자, 커밋 메시지, 파일 경로는 영어 그대로 둡니다.
 
-TodayDeal is a used-goods marketplace for Vietnam (starting in Ho Chi Minh City), in four languages: Korean, Vietnamese, English and Russian. The web version at https://todaydeal.app runs on the TodayDeal WordPress plugin (0.10.0 at the time of writing). This repo is the native mobile app for the App Store and Google Play.
+**이 저장소는 공개입니다.** API 키, 토큰, `.env` 파일, 키스토어, 서명 인증서, 서비스 계정 파일 같은 비밀 정보는 절대 커밋하지 마세요.
 
-Related repo: `bywaylee-ai/todaydeal` holds the plugin source, but it is behind the version running on the site (v0.4.0 there). Confirm API details against the live API, not that repo alone.
+## 서비스
 
-## Stack (decided)
+TodayDeal은 베트남(호치민시부터 시작)의 중고거래 서비스로, 한국어·베트남어·영어·러시아어 4개 언어를 지원합니다. 웹 버전 https://todaydeal.app 은 TodayDeal 워드프레스 플러그인(작성 시점 0.10.0)으로 돌아갑니다. 이 저장소는 App Store와 Google Play에 올릴 모바일 앱입니다.
 
-- Expo (React Native) with TypeScript.
-- Backend: the existing plugin REST API at `https://todaydeal.app/wp-json/todaydeal/v1`.
-  Route groups the plugin is understood to cover: auth (including Google login), listings, media upload, chat, appointments, favorites, keyword alerts, account deletion. Check exact routes and payloads at `/wp-json/todaydeal/v1` before building on them.
-- Push notifications: Expo push service.
-- Builds and store submission: EAS Build / EAS Submit.
+관련 저장소: `bywaylee-ai/todaydeal`에 플러그인 소스가 있지만, 사이트에서 돌아가는 버전보다 뒤처져 있습니다(그 저장소는 v0.4.0). API 내용은 그 저장소만 보지 말고 실제 API에서 확인하세요.
 
-## Server limits to respect
+## 기술 구성 (확정)
 
-The server is small and REST responses are not cached:
+- Expo (React Native) + TypeScript
+- 서버: 기존 플러그인 REST API `https://todaydeal.app/wp-json/todaydeal/v1`
+  플러그인이 다루는 것으로 알려진 기능: 로그인(Google 로그인 포함), 상품 목록, 사진 업로드, 채팅, 거래 약속, 찜, 키워드 알림, 회원 탈퇴. 정확한 경로와 요청·응답 형식은 만들기 전에 `/wp-json/todaydeal/v1`에서 확인하세요.
+- 푸시 알림: Expo 푸시 서비스
+- 빌드와 스토어 제출: EAS Build / EAS Submit
 
-- Stay well under ~2 requests per second per client; bursts get HTTP 429.
-- Few PHP workers: avoid parallel request storms on app start.
-- Cache on the client (e.g. a query cache), debounce search and filters, paginate lists, and back off on 429.
+## 서버 한도
 
-## Missing on the server before store review
+서버가 작고 REST 응답은 캐시되지 않습니다.
 
-These need plugin work (in `bywaylee-ai/todaydeal`) before the app can pass review:
+- 앱 하나당 초당 약 2회 요청보다 훨씬 적게 보내세요. 몰아서 보내면 HTTP 429가 납니다.
+- PHP 작업자가 적어서, 앱을 켤 때 요청을 한꺼번에 많이 보내지 마세요.
+- 앱 쪽에서 캐시를 쓰고(예: 쿼리 캐시), 검색·필터는 디바운스하고, 목록은 페이지로 나누고, 429를 받으면 잠시 기다렸다 다시 시도하세요.
 
-- Push token registration and sending.
-- Report user / report listing, and block user (required for user-generated content).
-- Sign in with Apple (required on iOS when Google login is offered).
-- A public privacy policy page (draft exists, not published yet).
-- Real account deletion: the current delete only anonymizes the account and keeps listings and chats. Also a web page where users can request deletion (Google Play requires one).
+## 스토어 심사 전에 서버에 더 필요한 것
 
-## Design
+플러그인(`bywaylee-ai/todaydeal`) 작업이 먼저 필요합니다.
 
-Use `design/theme.ts` (and `design/tokens.json`, same values). Read `design/README.md` for rules. In short:
+- 푸시 토큰 등록과 푸시 발송
+- 사용자·상품 신고, 사용자 차단 (사용자가 글을 올리는 앱은 필수)
+- Apple 로그인 (iOS에서 Google 로그인을 쓰면 필수)
+- 공개된 개인정보처리방침 페이지 (초안만 있고 아직 공개 안 됨)
+- 실제 회원 탈퇴: 지금 탈퇴는 계정을 익명으로만 바꾸고 상품과 채팅은 남깁니다. 탈퇴를 요청할 수 있는 웹 페이지도 필요합니다(Google Play 필수).
 
-- White backgrounds; Vinted-like structure, SSENSE / Vestiaire Collective mood.
-- Primary red `#D7263D` is the only accent: one filled primary button per screen, not used for text links.
-- Gold `#F2B01E` only for good news; text on gold is black.
-- Jade `#0B7A55` only for safe deals, manager checks and trust scores.
-- Errors use `#A61B1B` as outline, icon and text only, never a filled red area.
-- Cards have no border or shadow, only spacing. Photos 1:1, radius 8.
-- Fonts: Noto Sans KR for Korean, Inter for the other languages.
+## 디자인
 
-Key flows for 1.0: home with filters, listing detail and making an offer, chat with a safe-deal appointment, 3-step selling, my page, and store-manager screens (included in 1.0).
+`design/theme.ts`를 쓰세요(`design/tokens.json`은 같은 값). 자세한 규칙은 `design/README.md`에 있습니다. 요약하면:
 
-## Rules
+- 흰 배경. 구조는 Vinted, 분위기는 SSENSE·Vestiaire Collective를 참고했습니다.
+- 빨강 `#D7263D`이 유일한 강조색입니다. 채운 주 버튼은 화면에 하나만, 글자 링크에는 쓰지 않습니다.
+- 금색 `#F2B01E`은 좋은 소식에만 씁니다. 금색 위 글자는 검정입니다.
+- 초록 `#0B7A55`은 안전거래, 매니저 확인, 신뢰 점수에만 씁니다.
+- 오류는 `#A61B1B` 테두리·아이콘·글자로만 표시하고, 빨강 채움은 쓰지 않습니다.
+- 카드는 테두리·그림자 없이 여백만. 사진은 1:1, 모서리 8.
+- 글꼴: 한국어는 Noto Sans KR, 다른 언어는 Inter.
 
-- All user-facing strings go through i18n with ko, vi, en and ru from the start. No hard-coded UI text.
-- Prices are in Vietnamese dong; format per locale.
-- Keep config that differs per environment in EAS secrets or local `.env` files that stay out of git.
+1.0의 주요 화면 흐름: 홈과 필터, 상품 상세와 가격 제안, 채팅과 안전거래 약속, 3단계 판매 등록, 마이페이지, 매장 매니저 화면(1.0에 포함).
 
-## Still open
+## 규칙
 
-- Final logo and app icon (current ones are drafts).
-- Dark mode (light theme only for now).
-- Privacy policy details from the owner.
+- 화면에 보이는 모든 글자는 처음부터 다국어(ko, vi, en, ru) 처리합니다. 화면 글자를 코드에 직접 쓰지 않습니다.
+- 가격은 베트남 동(VND)이고, 언어에 맞게 표시합니다.
+- 환경마다 다른 설정은 EAS secrets나 git에 올리지 않는 로컬 `.env` 파일에 둡니다.
+
+## 아직 정하지 않은 것
+
+- 최종 로고와 앱 아이콘 (지금은 시안)
+- 다크 모드 (지금은 밝은 화면만)
+- 개인정보처리방침의 세부 내용 (주인 확인 대기)
